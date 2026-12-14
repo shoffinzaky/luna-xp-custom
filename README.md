@@ -44,16 +44,20 @@ Tema GTK/Cinnamon/jendela tetap dari upstream, tidak diubah.
 | `scripts/uninstall.sh` | Hanya menghapus file milik proyek ini, bisa memulihkan pengaturan |
 | `scripts/doctor.sh` | Diagnostik (hanya membaca) |
 | `tests/static-check.sh` | Pemeriksaan statis (JSON, skema, CSS, sintaks) |
-| `docs/` | Kompatibilitas, pengujian, kustomisasi |
+| `docs/` | Tutorial pemakaian, kompatibilitas, pengujian |
 
 ## Instalasi
+
+> **Baru pertama kali?** Ikuti [tutorial langkah demi langkah](docs/TUTORIAL.md):
+> pemasangan, cara memakai menu, pin program, keyboard, pengaturan, update,
+> uninstall dan pemecahan masalah.
 
 Butuh: Cinnamon 6.x, `bash`, `gsettings`, `python3` (hanya untuk `--activate`).
 Tidak perlu `sudo` dan tidak mengunduh apa pun.
 
 ```bash
-git clone https://github.com/USERNAME_ANDA/NAMA_FORK.git
-cd NAMA_FORK
+git clone https://github.com/shoffinzaky/luna-xp-custom.git
+cd luna-xp-custom
 bash scripts/doctor.sh              # cek versi Cinnamon dan kondisi sekarang
 bash scripts/install.sh --dry-run   # lihat apa yang akan dilakukan
 bash scripts/install.sh             # pasang applet + tema "Luna-XP-Custom"
