@@ -35,6 +35,20 @@ const St = imports.gi.St;
 
 const UUID = "luna-xp-menu@custom";
 
+/* Local module loading differs between Cinnamon releases: 6.8 provides
+ * Extension.getCurrentExtension().imports, while 6.4/6.6 (Linux Mint 22.x)
+ * pass a require() function to xlet modules. */
+let SessionDialog = null;
+try {
+    let Extension = imports.ui.extension;
+    if (typeof Extension.getCurrentExtension === "function")
+        SessionDialog = Extension.getCurrentExtension().imports.sessionDialog;
+    else
+        SessionDialog = require("./sessionDialog");
+} catch (e) {
+    global.logError(`${UUID}: could not load sessionDialog.js, the stock Log Off/Turn Off dialogs will be used: ${e.message}`);
+}
+
 Gettext.bindtextdomain(UUID, GLib.get_home_dir() + "/.local/share/locale");
 
 function _(str) {
@@ -305,6 +319,7 @@ class LunaXpMenuApplet extends Applet.TextIconApplet {
         this._buildMenu();
         this._updateStartButton();
         this._updateKeybinding();
+        this._updateSessionDialog();
 
         this._signals.connect(this._appsys, "installed-changed", () => {
             this._categoryCache = null;
@@ -354,6 +369,21 @@ class LunaXpMenuApplet extends Applet.TextIconApplet {
         this.settings.bind("all-programs-mode", "allProgramsMode", () => this._closePrograms());
         this.settings.bind("hover-delay", "hoverDelay");
         this.settings.bind("overlay-key", "overlayKey", () => this._updateKeybinding());
+        this.settings.bind("xp-session-dialog", "xpSessionDialog", () => this._updateSessionDialog());
+    }
+
+    /* XP-style Log Off / Turn Off dialogs (see sessionDialog.js). */
+    _updateSessionDialog() {
+        if (!SessionDialog)
+            return;
+        try {
+            if (this.xpSessionDialog)
+                SessionDialog.enable(this, this._meta.path + "/assets/start-icon.svg");
+            else
+                SessionDialog.disable(this);
+        } catch (e) {
+            global.logError(`${UUID}: session dialog: ${e.message}`);
+        }
     }
 
     /* Settings button callbacks (names referenced in settings-schema.json). */
@@ -1547,6 +1577,13 @@ class LunaXpMenuApplet extends Applet.TextIconApplet {
 
     on_applet_removed_from_panel() {
         this._removeKeybinding();
+        if (SessionDialog) {
+            try {
+                SessionDialog.disable(this);
+            } catch (e) {
+                global.logError(`${UUID}: session dialog: ${e.message}`);
+            }
+        }
         for (let name of Object.keys(this._timeouts))
             this._cancelTimeout(name);
         this._signals.disconnectAllSignals();

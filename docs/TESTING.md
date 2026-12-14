@@ -24,7 +24,11 @@ Buka Looking Glass (`Alt+F2` → `lg`) untuk melihat error selama pengujian.
 | AC04 | Ketik nama program; panah, Enter, Esc, Tab | Hasil terfilter; navigasi keyboard jalan; Esc bertahap (hapus teks → tutup) |
 | AC04 | Klik di luar menu | Menu tertutup |
 | AC05 | My Documents/Pictures/Music/Computer, Control Panel, Printers, Run | Membuka folder/aplikasi yang benar |
-| AC06 | Log Off, Turn Off Computer → Batal | Dialog bawaan muncul; Batal tidak melakukan apa pun |
+| AC06 | Log Off, Turn Off Computer → Cancel / Esc | Dialog gaya XP muncul; Cancel tidak melakukan apa pun |
+| AC06 | Turn Off saat ada dokumen belum disimpan (mis. teks di gedit) | Daftar aplikasi muncul; Cancel kembali, *Ignore and continue* lanjut |
+| AC06 | Tombol power fisik / logout dari menu lain | Dialog XP yang sama muncul |
+| AC06 | Matikan *Use XP-style Log Off and Turn Off dialogs* | Dialog bawaan Cinnamon kembali tanpa restart |
+| AC06 | Hapus applet dari panel lalu klik shutdown dari menu bawaan | Dialog bawaan Cinnamon muncul |
 | AC07 | Pilih tema Luna-XP-Custom | Panel dan menu konsisten; applet lain tidak berubah gaya |
 | AC08 | 1366×768 dan 1920×1080, skala 100% dan 200%, panel atas/bawah, 2 monitor | Tidak terpotong; bisa di-scroll |
 | AC09 | `install.sh --dry-run` lalu `install.sh` dua kali | Dry run tidak mengubah apa pun; install ulang aman (ada backup) |

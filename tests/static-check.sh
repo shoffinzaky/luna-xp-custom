@@ -64,7 +64,9 @@ fi
 
 # JavaScript syntax (Node is only a syntax parser here, not a GJS runtime).
 if command -v node >/dev/null 2>&1; then
-    if node --check "$APPLET_DIR/applet.js"; then ok "js syntax"; else bad "js syntax"; fi
+    for js in "$APPLET_DIR"/*.js; do
+        if node --check "$js"; then ok "js syntax $js"; else bad "js syntax $js"; fi
+    done
 else
     printf 'skip  js syntax (node not installed)\n'
 fi

@@ -95,7 +95,34 @@ Klik tombol **start**.
 | Kotak **Search programs** | Ketik nama program, tekan **Enter** untuk membuka hasil pertama |
 | **All Programs ▶** | Arahkan mouse ke sini: daftar kategori muncul di samping menu, arahkan ke kategori untuk melihat programnya |
 | Kolom kanan | My Documents, My Pictures, My Music, My Computer, Control Panel, Printers, Search, Run... |
-| **Log Off** / **Turn Off Computer** | Membuka dialog keluar/matikan bawaan Cinnamon (ada tombol *Cancel*) |
+| **Log Off** / **Turn Off Computer** | Membuka dialog gaya XP (lihat di bawah) |
+
+### Dialog Turn Off dan Log Off
+
+**Turn Off Computer** membuka jendela biru gaya XP berjudul *Turn off computer*
+dengan tombol besar:
+
+| Tombol | Aksi |
+|---|---|
+| **Stand By** (kuning) | Suspend / tidur |
+| **Hibernate** (biru) | Hanya muncul jika hibernate diaktifkan di sistem |
+| **Turn Off** (merah) | Matikan komputer |
+| **Restart** (hijau) | Mulai ulang |
+| **Cancel** (bawah kanan) | Batal; juga dengan tombol **Esc** |
+
+**Log Off** membuka dialog *Log Off* dengan **Switch User** (jika tersedia) dan
+**Log Off**.
+
+Pilih tombol dengan mouse, atau dengan ← → lalu **Enter**.
+
+Jika ada aplikasi yang sedang sibuk atau punya pekerjaan belum disimpan, dialog
+menampilkan daftarnya. Pilih **Cancel** untuk kembali dan menyimpan pekerjaan,
+atau **Ignore and continue** untuk tetap lanjut.
+
+Dialog ini juga dipakai ketika shutdown dipicu dari tempat lain (misalnya
+tombol power laptop) selama Start Menu ini ada di panel. Untuk kembali ke dialog
+bawaan Cinnamon: klik kanan tombol **start** → **Configure…** → **Behavior** →
+matikan *Use XP-style Log Off and Turn Off dialogs*.
 
 ### Pin program ke Start Menu
 
@@ -149,6 +176,7 @@ Klik kanan tombol **start** → **Configure…**
     **inline** (di dalam kolom kiri, cocok untuk layar kecil 1366×768 ke bawah).
   - Jeda hover sebelum All Programs terbuka.
   - Shortcut keyboard.
+  - Dialog Log Off / Turn Off gaya XP atau bawaan Cinnamon.
   - Tombol untuk membuka *Menu editor* Cinnamon (mengubah nama/kategori
     program).
 
@@ -197,6 +225,11 @@ atau logout dan login lagi.
 Klik kanan tombol start → **Configure…** → **Appearance** → nyalakan
 *Use the green XP-style start button*. Pastikan tema `Luna-XP-Custom` (atau
 `Windows XP Luna`) dipilih untuk *Desktop*.
+
+**Dialog Turn Off masih tampilan bawaan Cinnamon**
+Pastikan *Use XP-style Log Off and Turn Off dialogs* menyala (langkah 7). Jika
+tetap bawaan, dialog XP gagal dibuat dan applet otomatis memakai dialog bawaan;
+penyebabnya tercatat di Looking Glass (cari `luna-xp-menu@custom`).
 
 **Menu terpotong di layar kecil**
 Kecilkan *Menu body height* di **Appearance**, atau ubah *All Programs opens*

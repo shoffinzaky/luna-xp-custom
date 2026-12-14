@@ -127,11 +127,11 @@ jadi sama dengan favorit di menu bawaan.
 | Printers and Faxes | `system-config-printer` (disembunyikan jika tidak terpasang) |
 | Search | Catfish jika terpasang, jika tidak kotak pencarian program |
 | Run... | Dialog Run bawaan Cinnamon |
-| Log Off / Turn Off Computer | Dialog sesi Cinnamon (ada konfirmasi dan tombol Batal) |
+| Log Off / Turn Off Computer | Dialog gaya XP: *Stand By*, *Turn Off*, *Restart* (dan *Switch User* / *Log Off*), plus *Cancel*. Memakai perintah sesi Cinnamon yang sama; bisa diganti ke dialog bawaan di pengaturan |
 
 ## Status pengujian
 
-Applet ditulis berdasarkan kode sumber Cinnamon **6.4.14** dan **6.8.6**
+Applet ditulis berdasarkan kode sumber Cinnamon **6.4.14**, **6.6.9** (Linux Mint 22.3) dan **6.8.6**
 (lihat `docs/COMPATIBILITY.md`). **Belum diuji di sesi Cinnamon sungguhan.**
 Yang sudah dijalankan hanya pemeriksaan statis (`tests/static-check.sh`) dan uji
 installer di home tiruan. Daftar uji manual ada di `docs/TESTING.md`.

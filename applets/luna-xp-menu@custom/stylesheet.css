@@ -462,3 +462,206 @@
     background-gradient-start: #D8E4FC;
     background-gradient-end: #BCD0F8;
 }
+
+/* ---------------------------------------------------------------- */
+/* XP-style Log Off / Turn Off dialog (sessionDialog.js)             */
+/* ---------------------------------------------------------------- */
+
+.dialog.luna-xp-session-dialog {
+    width: 400px;
+    padding: 0;
+    spacing: 0;
+    border: 1px solid #001F75;
+    border-radius: 6px 6px 0 0;
+    background-color: #5A7EDC;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.6);
+    font-family: Tahoma, "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-size: 9pt;
+    color: #FFFFFF;
+}
+
+.luna-xp-session-dialog .luna-xp-sd-content {
+    padding: 0;
+    spacing: 0;
+}
+
+.luna-xp-sd-titlebar {
+    border-radius: 5px 5px 0 0;
+    background-gradient-direction: vertical;
+    background-gradient-start: #0A3FB5;
+    background-gradient-end: #00309C;
+    border-bottom: 2px solid #E8A23A;
+    padding: 10px 14px;
+    spacing: 10px;
+    min-height: 40px;
+}
+
+.luna-xp-sd-title {
+    color: #FFFFFF;
+    font-size: 14pt;
+    font-weight: normal;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+.luna-xp-sd-body {
+    background-gradient-direction: vertical;
+    background-gradient-start: #6F92E8;
+    background-gradient-end: #5072D6;
+    padding: 24px 16px 20px 16px;
+    spacing: 12px;
+}
+
+.luna-xp-sd-actions {
+    spacing: 22px;
+}
+
+.luna-xp-sd-action {
+    padding: 4px 6px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    min-width: 72px;
+}
+
+.luna-xp-sd-action:focus {
+    border: 1px dotted rgba(255, 255, 255, 0.85);
+}
+
+.luna-xp-sd-action-box {
+    spacing: 6px;
+}
+
+.luna-xp-sd-action-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.45);
+    background-gradient-direction: vertical;
+}
+
+.luna-xp-sd-action-icon StIcon {
+    color: #FFFFFF;
+}
+
+.luna-xp-sd-action:hover .luna-xp-sd-action-icon,
+.luna-xp-sd-action:focus .luna-xp-sd-action-icon {
+    border-color: #FFFFFF;
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.9);
+}
+
+.luna-xp-sd-action:active .luna-xp-sd-action-icon {
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.luna-xp-sd-standby .luna-xp-sd-action-icon {
+    background-gradient-start: #F7C948;
+    background-gradient-end: #D99A0B;
+    background-color: #E9AE1E;
+}
+
+.luna-xp-sd-hibernate .luna-xp-sd-action-icon {
+    background-gradient-start: #5FB0F2;
+    background-gradient-end: #1F6FC4;
+    background-color: #2F80D1;
+}
+
+.luna-xp-sd-turnoff .luna-xp-sd-action-icon {
+    background-gradient-start: #F07A52;
+    background-gradient-end: #C52A0E;
+    background-color: #E0391E;
+}
+
+.luna-xp-sd-restart .luna-xp-sd-action-icon {
+    background-gradient-start: #7CCB5F;
+    background-gradient-end: #2E8A22;
+    background-color: #3FA535;
+}
+
+.luna-xp-sd-switchuser .luna-xp-sd-action-icon {
+    background-gradient-start: #6FB2F4;
+    background-gradient-end: #2367C9;
+    background-color: #3C8DDE;
+}
+
+.luna-xp-sd-logoff .luna-xp-sd-action-icon {
+    background-gradient-start: #F7C948;
+    background-gradient-end: #D99A0B;
+    background-color: #E9AE1E;
+}
+
+.luna-xp-sd-action-label {
+    color: #FFFFFF;
+    font-size: 9pt;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.45);
+}
+
+.luna-xp-sd-message {
+    color: #FFFFFF;
+    text-align: center;
+}
+
+.luna-xp-sd-inhibitors {
+    spacing: 6px;
+    padding: 8px;
+    border: 1px solid #9DBCE8;
+    background-color: #FFFFFF;
+    color: #000000;
+}
+
+.luna-xp-sd-inhibitors-title {
+    font-weight: bold;
+    color: #153768;
+}
+
+.luna-xp-sd-inhibitor-list {
+    spacing: 4px;
+}
+
+.luna-xp-sd-inhibitor {
+    spacing: 8px;
+}
+
+.luna-xp-sd-inhibitor-name {
+    font-weight: bold;
+    color: #000000;
+}
+
+.luna-xp-sd-inhibitor-reason {
+    color: #555555;
+    font-size: 8pt;
+}
+
+/* Bottom band with Cancel (and "Ignore and continue"). */
+.luna-xp-session-dialog .dialog-button-box {
+    background-gradient-direction: vertical;
+    background-gradient-start: #0A3FB5;
+    background-gradient-end: #00309C;
+    padding: 10px 14px;
+    spacing: 8px;
+    border-top: 1px solid #001F75;
+}
+
+.luna-xp-session-dialog .dialog-button {
+    min-width: 76px;
+    padding: 3px 10px;
+    border: 1px solid #003C74;
+    border-radius: 3px;
+    background-gradient-direction: vertical;
+    background-gradient-start: #FFFFFF;
+    background-gradient-end: #E3E1D6;
+    background-color: #F4F3EE;
+    color: #000000;
+    font-weight: normal;
+    font-size: 9pt;
+    box-shadow: none;
+}
+
+.luna-xp-session-dialog .dialog-button:hover,
+.luna-xp-session-dialog .dialog-button:focus {
+    border-color: #E8A23A;
+}
+
+.luna-xp-session-dialog .dialog-button:active {
+    background-gradient-start: #E3E1D6;
+    background-gradient-end: #FFFFFF;
+}
