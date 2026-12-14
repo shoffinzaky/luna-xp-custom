@@ -1,0 +1,218 @@
+{
+    "layout" : {
+        "type" : "layout",
+        "pages" : ["page-content", "page-appearance", "page-behavior"],
+        "page-content" : {
+            "type" : "page",
+            "title" : "Content",
+            "sections" : ["section-left", "section-recent"]
+        },
+        "page-appearance" : {
+            "type" : "page",
+            "title" : "Appearance",
+            "sections" : ["section-button", "section-menu"]
+        },
+        "page-behavior" : {
+            "type" : "page",
+            "title" : "Behavior",
+            "sections" : ["section-behavior"]
+        },
+        "section-left" : {
+            "type" : "section",
+            "title" : "Left column",
+            "keys" : ["show-internet", "browser-app", "show-email", "email-app", "show-favorites", "show-search", "show-avatar"]
+        },
+        "section-recent" : {
+            "type" : "section",
+            "title" : "Recently used programs",
+            "keys" : ["show-recent", "recent-limit", "clear-recent-button"]
+        },
+        "section-button" : {
+            "type" : "section",
+            "title" : "Start button",
+            "keys" : ["start-button-style", "menu-label", "menu-icon", "menu-icon-size"]
+        },
+        "section-menu" : {
+            "type" : "section",
+            "title" : "Menu size",
+            "keys" : ["left-width", "right-width", "body-height", "large-icon-size", "small-icon-size", "reset-size-button"]
+        },
+        "section-behavior" : {
+            "type" : "section",
+            "title" : "Behavior",
+            "keys" : ["all-programs-mode", "hover-delay", "overlay-key", "menu-editor-button"]
+        }
+    },
+
+    "show-internet" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Show the Internet (web browser) shortcut"
+    },
+    "browser-app" : {
+        "type" : "entry",
+        "default" : "",
+        "description" : "Browser desktop file (empty = system default)",
+        "tooltip" : "For example firefox.desktop. Leave empty to use the default web browser.",
+        "dependency" : "show-internet"
+    },
+    "show-email" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Show the E-mail shortcut"
+    },
+    "email-app" : {
+        "type" : "entry",
+        "default" : "",
+        "description" : "E-mail desktop file (empty = system default)",
+        "tooltip" : "For example thunderbird.desktop. Leave empty to use the default mail client.",
+        "dependency" : "show-email"
+    },
+    "show-favorites" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Show pinned programs (Cinnamon favorites)"
+    },
+    "show-search" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Show the program search box"
+    },
+    "show-avatar" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Show the user picture in the header"
+    },
+
+    "show-recent" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Remember programs launched from this menu"
+    },
+    "recent-limit" : {
+        "type" : "spinbutton",
+        "default" : 6,
+        "min" : 1,
+        "max" : 12,
+        "step" : 1,
+        "units" : "items",
+        "description" : "Number of recent programs",
+        "dependency" : "show-recent"
+    },
+    "clear-recent-button" : {
+        "type" : "button",
+        "description" : "Clear the recent programs list",
+        "callback" : "clearRecentApps"
+    },
+    "recent-apps" : {
+        "type" : "generic",
+        "default" : []
+    },
+
+    "start-button-style" : {
+        "type" : "switch",
+        "default" : true,
+        "description" : "Use the green XP-style start button"
+    },
+    "menu-label" : {
+        "type" : "entry",
+        "default" : "start",
+        "description" : "Start button text"
+    },
+    "menu-icon" : {
+        "type" : "iconfilechooser",
+        "default" : "",
+        "description" : "Start button icon (empty = bundled icon)",
+        "default_icon" : "start-here"
+    },
+    "menu-icon-size" : {
+        "type" : "spinbutton",
+        "default" : 20,
+        "min" : 12,
+        "max" : 48,
+        "step" : 1,
+        "units" : "px",
+        "description" : "Start button icon size"
+    },
+
+    "left-width" : {
+        "type" : "spinbutton",
+        "default" : 190,
+        "min" : 150,
+        "max" : 400,
+        "step" : 5,
+        "units" : "px",
+        "description" : "Left column width"
+    },
+    "right-width" : {
+        "type" : "spinbutton",
+        "default" : 190,
+        "min" : 150,
+        "max" : 400,
+        "step" : 5,
+        "units" : "px",
+        "description" : "Right column width"
+    },
+    "body-height" : {
+        "type" : "spinbutton",
+        "default" : 400,
+        "min" : 280,
+        "max" : 900,
+        "step" : 10,
+        "units" : "px",
+        "description" : "Menu body height (reduced automatically on small screens)"
+    },
+    "large-icon-size" : {
+        "type" : "spinbutton",
+        "default" : 32,
+        "min" : 16,
+        "max" : 48,
+        "step" : 1,
+        "units" : "px",
+        "description" : "Icon size for pinned and recent programs"
+    },
+    "small-icon-size" : {
+        "type" : "spinbutton",
+        "default" : 24,
+        "min" : 16,
+        "max" : 48,
+        "step" : 1,
+        "units" : "px",
+        "description" : "Icon size for places and the All Programs list"
+    },
+    "reset-size-button" : {
+        "type" : "button",
+        "description" : "Restore the default menu size",
+        "callback" : "resetMenuSize"
+    },
+
+    "all-programs-mode" : {
+        "type" : "combobox",
+        "default" : "flyout",
+        "description" : "All Programs opens",
+        "options" : {
+            "As a flyout next to the menu (XP style)" : "flyout",
+            "Inline, inside the left column (small screens)" : "inline"
+        }
+    },
+    "hover-delay" : {
+        "type" : "spinbutton",
+        "default" : 400,
+        "min" : 0,
+        "max" : 1500,
+        "step" : 50,
+        "units" : "ms",
+        "description" : "Delay before All Programs and categories open on hover"
+    },
+    "overlay-key" : {
+        "type" : "keybinding",
+        "default" : "",
+        "description" : "Keyboard shortcut to open the menu (empty = none)",
+        "tooltip" : "Left empty so it does not clash with the stock menu's Super key. Remove the Super key from the stock menu first if you want to use it here."
+    },
+    "menu-editor-button" : {
+        "type" : "button",
+        "description" : "Edit menu entries (opens the Cinnamon menu editor)",
+        "callback" : "launchMenuEditor"
+    }
+}

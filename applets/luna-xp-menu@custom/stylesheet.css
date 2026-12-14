@@ -1,0 +1,464 @@
+/*
+ * Luna XP Start Menu - applet stylesheet
+ *
+ * Every selector is namespaced with "luna-xp-" so nothing here touches
+ * other applets or the stock menu. Colours are design tokens inspired by
+ * the XP Luna palette, not sampled bitmaps:
+ *
+ *   header / footer blue  #2368CD -> #1450C0
+ *   menu border           #0B3FA8
+ *   orange header line    #E8A23A
+ *   left column           #FFFFFF
+ *   right column          #D5E6FA (border #95BDEE)
+ *   text                  #000000 / right column #153768
+ *   selection             #316AC5 (white text)
+ *   start button green    #3E992C
+ */
+
+/* ---------------------------------------------------------------- */
+/* Start button on the panel                                         */
+/* ---------------------------------------------------------------- */
+
+/* Two id selectors so this wins over the theme's
+ * "#panelLeft .applet-box:first-child" start-button bitmap. */
+#panel #panelLeft .applet-box.luna-xp-start-button,
+#panel #panelCenter .applet-box.luna-xp-start-button,
+#panel #panelRight .applet-box.luna-xp-start-button,
+.applet-box.luna-xp-start-button {
+    border: none;
+    border-image: none;
+    border-radius: 0 12px 12px 0;
+    background-color: #3E992C;
+    background-gradient-direction: vertical;
+    background-gradient-start: #4CB33A;
+    background-gradient-end: #2F8424;
+    box-shadow: inset -1px 0 2px rgba(0, 0, 0, 0.35);
+    padding: 0 18px 0 8px;
+    margin: 0;
+    spacing: 4px;
+    color: #FFFFFF;
+    font-family: Tahoma, "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-size: 12pt;
+    font-style: italic;
+    font-weight: bold;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+#panel #panelLeft .applet-box.luna-xp-start-button:hover,
+#panel #panelCenter .applet-box.luna-xp-start-button:hover,
+#panel #panelRight .applet-box.luna-xp-start-button:hover,
+.applet-box.luna-xp-start-button:hover {
+    border-image: none;
+    background-gradient-start: #5CC64A;
+    background-gradient-end: #379A2B;
+}
+
+#panel #panelLeft .applet-box.luna-xp-start-button:active,
+#panel #panelLeft .applet-box.luna-xp-start-button:checked,
+#panel #panelCenter .applet-box.luna-xp-start-button:active,
+#panel #panelCenter .applet-box.luna-xp-start-button:checked,
+#panel #panelRight .applet-box.luna-xp-start-button:active,
+#panel #panelRight .applet-box.luna-xp-start-button:checked,
+.applet-box.luna-xp-start-button:active,
+.applet-box.luna-xp-start-button:checked {
+    border-image: none;
+    background-gradient-start: #2A7520;
+    background-gradient-end: #3A9330;
+    box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.applet-box.luna-xp-start-button .applet-label {
+    color: #FFFFFF;
+    font-style: italic;
+    font-weight: bold;
+}
+
+/* ---------------------------------------------------------------- */
+/* Popup frame                                                       */
+/* ---------------------------------------------------------------- */
+
+/* Neutralise the theme's generic .menu bitmap border for this popup only. */
+.menu.luna-xp-startmenu {
+    border: none;
+    border-image: none;
+    background: transparent;
+    background-color: transparent;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+}
+
+.luna-xp-startmenu .popup-menu-content {
+    padding: 0;
+    margin: 0;
+}
+
+.luna-xp-root {
+    spacing: 0;
+    font-family: Tahoma, "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-size: 9pt;
+    color: #000000;
+}
+
+.luna-xp-panel {
+    border: 1px solid #0B3FA8;
+    border-radius: 8px 8px 0 0;
+    background-color: #1F5FCC;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------------------------------------------------------- */
+/* Header                                                            */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-header {
+    border-radius: 7px 7px 0 0;
+    background-gradient-direction: vertical;
+    background-gradient-start: #2E7BE0;
+    background-gradient-end: #1450C0;
+    padding: 6px 8px;
+    spacing: 8px;
+    min-height: 54px;
+}
+
+.luna-xp-avatar-frame {
+    border: 2px solid #E6EEFA;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.luna-xp-avatar {
+    border-radius: 2px;
+    background-color: #D5E6FA;
+    background-size: cover;
+    width: 48px;
+    height: 48px;
+}
+
+.luna-xp-user-name {
+    color: #FFFFFF;
+    font-size: 12pt;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+}
+
+.luna-xp-header-line {
+    height: 2px;
+    background-gradient-direction: horizontal;
+    background-gradient-start: #1450C0;
+    background-gradient-end: #F7B65C;
+    background-color: #E8A23A;
+}
+
+/* ---------------------------------------------------------------- */
+/* Body columns                                                      */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-body {
+    spacing: 0;
+}
+
+.luna-xp-left {
+    background-color: #FFFFFF;
+    padding: 6px 2px 4px 2px;
+    spacing: 4px;
+}
+
+.luna-xp-left-box {
+    spacing: 1px;
+}
+
+.luna-xp-right {
+    background-color: #D5E6FA;
+    border-left: 1px solid #95BDEE;
+    padding: 6px 2px;
+    spacing: 1px;
+    color: #153768;
+}
+
+.luna-xp-separator {
+    height: 1px;
+    margin: 4px 6px;
+    background-gradient-direction: horizontal;
+    background-gradient-start: rgba(160, 160, 160, 0.0);
+    background-gradient-end: rgba(160, 160, 160, 0.9);
+    background-color: #D0D0D0;
+}
+
+.luna-xp-right-separator {
+    background-gradient-start: rgba(149, 189, 238, 0.0);
+    background-gradient-end: rgba(80, 130, 210, 0.9);
+    background-color: #9DBCE8;
+}
+
+.luna-xp-empty-label {
+    color: #6D6D6D;
+    padding: 8px;
+    font-size: 8pt;
+}
+
+/* ---------------------------------------------------------------- */
+/* Items                                                             */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-item {
+    padding: 3px 6px;
+    border-radius: 0;
+    color: #000000;
+}
+
+.luna-xp-right .luna-xp-item {
+    color: #153768;
+    padding: 2px 6px;
+}
+
+.luna-xp-item-box {
+    spacing: 6px;
+}
+
+.luna-xp-item-title {
+    font-weight: normal;
+}
+
+.luna-xp-item-bold .luna-xp-item-title {
+    font-weight: bold;
+}
+
+.luna-xp-item-subtitle {
+    color: #6D6D6D;
+    font-size: 8pt;
+}
+
+.luna-xp-item:hover,
+.luna-xp-item:focus,
+.luna-xp-item:checked {
+    background-color: #316AC5;
+    color: #FFFFFF;
+}
+
+.luna-xp-item:hover .luna-xp-item-title,
+.luna-xp-item:focus .luna-xp-item-title,
+.luna-xp-item:checked .luna-xp-item-title,
+.luna-xp-item:hover .luna-xp-item-subtitle,
+.luna-xp-item:focus .luna-xp-item-subtitle,
+.luna-xp-item:checked .luna-xp-item-subtitle {
+    color: #FFFFFF;
+}
+
+/* "All Programs" sits centred at the bottom of the left column. */
+.luna-xp-all-programs {
+    padding: 4px 10px;
+}
+
+.luna-xp-all-programs .luna-xp-item-box {
+    spacing: 8px;
+}
+
+.luna-xp-all-programs .luna-xp-item-trailing-icon {
+    border-radius: 9px;
+    background-color: #2B9A2B;
+    padding: 1px;
+}
+
+.luna-xp-all-programs .luna-xp-item-icon StIcon {
+    color: #FFFFFF;
+}
+
+.luna-xp-all-programs:hover .luna-xp-item-icon StIcon,
+.luna-xp-all-programs:focus .luna-xp-item-icon StIcon,
+.luna-xp-all-programs:checked .luna-xp-item-icon StIcon {
+    color: #FFFFFF;
+}
+
+.luna-xp-all-programs-separator {
+    margin: 2px 6px 0 6px;
+}
+
+/* Inline "Pin to Start menu" action. */
+.luna-xp-inline-actions {
+    padding: 0 0 2px 40px;
+}
+
+.luna-xp-inline-action {
+    padding: 2px 8px;
+    border: 1px solid #95BDEE;
+    background-color: #EEF4FC;
+    color: #153768;
+    font-size: 8pt;
+}
+
+.luna-xp-inline-action:hover,
+.luna-xp-inline-action:focus {
+    background-color: #316AC5;
+    border-color: #1C4FA8;
+    color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------- */
+/* Search box                                                        */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-search {
+    margin: 0 6px;
+    padding: 3px 6px;
+    border: 1px solid #7F9DB9;
+    border-radius: 0;
+    background-color: #FFFFFF;
+    color: #000000;
+    caret-color: #000000;
+    selected-color: #FFFFFF;
+    selection-background-color: #316AC5;
+    font-size: 9pt;
+    min-height: 16px;
+}
+
+.luna-xp-search:focus,
+.luna-xp-search:hover {
+    border-color: #316AC5;
+}
+
+.luna-xp-search StLabel.hint-text {
+    color: #8C8C8C;
+}
+
+.luna-xp-search StIcon {
+    icon-size: 14px;
+    color: #6D6D6D;
+    padding: 0 4px 0 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* Footer                                                            */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-footer {
+    background-gradient-direction: vertical;
+    background-gradient-start: #2E7BE0;
+    background-gradient-end: #1450C0;
+    border-top: 1px solid #5A9AEB;
+    padding: 6px 8px;
+    spacing: 10px;
+    min-height: 32px;
+}
+
+.luna-xp-footer-button {
+    padding: 3px 6px;
+    border-radius: 3px;
+    color: #FFFFFF;
+}
+
+.luna-xp-footer-button:hover,
+.luna-xp-footer-button:focus {
+    background-color: rgba(255, 255, 255, 0.18);
+}
+
+.luna-xp-footer-button:active {
+    background-color: rgba(0, 0, 0, 0.2);
+}
+
+.luna-xp-footer-button-box {
+    spacing: 5px;
+}
+
+.luna-xp-footer-icon {
+    border-radius: 3px;
+    padding: 1px;
+}
+
+.luna-xp-logoff .luna-xp-footer-icon {
+    background-color: #E9A623;
+}
+
+.luna-xp-turnoff .luna-xp-footer-icon {
+    background-color: #D9441E;
+}
+
+.luna-xp-footer-label {
+    color: #FFFFFF;
+    font-size: 9pt;
+    text-shadow: 1px 1px 1px rgba(0, 0, 0, 0.6);
+}
+
+/* ---------------------------------------------------------------- */
+/* All Programs flyout                                               */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-flyout {
+    spacing: 0;
+}
+
+.luna-xp-flyout-column {
+    width: 220px;
+    background-color: #FFFFFF;
+    border: 1px solid #7A96DF;
+    padding: 2px 0;
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.luna-xp-flyout-apps {
+    border-left-width: 0;
+}
+
+.luna-xp-flyout-box {
+    spacing: 0;
+}
+
+.luna-xp-category,
+.luna-xp-flyout-app {
+    padding: 2px 8px 2px 6px;
+}
+
+.luna-xp-item-has-arrow StIcon {
+    color: #000000;
+}
+
+.luna-xp-item-has-arrow:hover StIcon,
+.luna-xp-item-has-arrow:focus StIcon,
+.luna-xp-item-has-arrow:checked StIcon {
+    color: #FFFFFF;
+}
+
+/* Inline All Programs list (small screens). */
+.luna-xp-inline-category {
+    padding: 6px 6px 2px 6px;
+    spacing: 6px;
+    border-bottom: 1px solid #D5E6FA;
+}
+
+.luna-xp-inline-category-label {
+    font-weight: bold;
+    color: #153768;
+}
+
+.luna-xp-inline-app {
+    padding: 1px 6px 1px 18px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Scrollbars inside the menu                                        */
+/* ---------------------------------------------------------------- */
+
+.luna-xp-scroll StScrollBar {
+    width: 14px;
+    padding: 0;
+}
+
+.luna-xp-scroll StScrollBar StBin#trough {
+    background-color: #F3F1E6;
+    border-radius: 0;
+}
+
+.luna-xp-scroll StScrollBar StButton#vhandle {
+    background-gradient-direction: horizontal;
+    background-gradient-start: #C8D8F8;
+    background-gradient-end: #AFC6F4;
+    border: 1px solid #8CA9E6;
+    border-radius: 2px;
+    margin: 0 1px;
+}
+
+.luna-xp-scroll StScrollBar StButton#vhandle:hover {
+    background-gradient-start: #D8E4FC;
+    background-gradient-end: #BCD0F8;
+}
