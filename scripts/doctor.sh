@@ -62,6 +62,22 @@ else
 fi
 [ -d "$STATE_DIR" ] && printf 'state dir: %s\n' "$STATE_DIR"
 
+section "Lock screen and login screen"
+if have cinnamon-screensaver; then
+    echo "cinnamon-screensaver: $(cinnamon-screensaver --version 2>/dev/null || echo present)"
+else
+    echo "cinnamon-screensaver: not found (Cinnamon 6.8+ draws the lock screen itself)"
+fi
+if grep -qs "csstage" "$HOME/.themes/Luna-XP-Custom/gtk-3.20/gtk.css"; then
+    echo "XP lock screen styles: present in ~/.themes/Luna-XP-Custom"
+else
+    echo "XP lock screen styles: missing (re-run scripts/install.sh)"
+fi
+if have gsettings; then
+    echo "GTK theme in use: $(gsettings get org.cinnamon.desktop.interface gtk-theme 2>/dev/null)"
+fi
+bash "$(dirname "${BASH_SOURCE[0]}")/login-screen.sh" status 2>/dev/null | sed -n '1,4p' || true
+
 section "Recent applet errors"
 found=0
 for log in "$HOME/.xsession-errors" "$HOME/.cinnamon/glass.log"; do

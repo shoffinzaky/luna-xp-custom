@@ -29,6 +29,10 @@ Buka Looking Glass (`Alt+F2` → `lg`) untuk melihat error selama pengujian.
 | AC06 | Tombol power fisik / logout dari menu lain | Dialog XP yang sama muncul |
 | AC06 | Matikan *Use XP-style Log Off and Turn Off dialogs* | Dialog bawaan Cinnamon kembali tanpa restart |
 | AC06 | Hapus applet dari panel lalu klik shutdown dari menu bawaan | Dialog bawaan Cinnamon muncul |
+| — | `Super+L` dengan tema Applications `Luna-XP-Custom` | Kartu biru, foto berbingkai putih, kotak password putih, tombol hijau; password salah memunculkan pesan kuning |
+| — | `bash scripts/login-screen.sh install --dry-run` | Hanya mencetak rencana, tidak ada file berubah |
+| — | `sudo bash scripts/login-screen.sh install`, lalu Log Off | Latar biru XP, logo bulan sabit kiri bawah, kotak login di kanan; login berhasil |
+| — | `sudo bash scripts/login-screen.sh uninstall`, lalu Log Off | Layar login semula kembali; `slick-greeter.conf` sama dengan sebelum install |
 | AC07 | Pilih tema Luna-XP-Custom | Panel dan menu konsisten; applet lain tidak berubah gaya |
 | AC08 | 1366×768 dan 1920×1080, skala 100% dan 200%, panel atas/bawah, 2 monitor | Tidak terpotong; bisa di-scroll |
 | AC09 | `install.sh --dry-run` lalu `install.sh` dua kali | Dry run tidak mengubah apa pun; install ulang aman (ada backup) |

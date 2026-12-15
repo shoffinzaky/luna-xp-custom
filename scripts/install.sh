@@ -3,7 +3,8 @@
 #
 # Installs (without sudo, without network access):
 #   ~/.local/share/cinnamon/applets/luna-xp-menu@custom/   (start menu applet)
-#   ~/.themes/Luna-XP-Custom/                              (copy of "Windows XP Luna")
+#   ~/.themes/Luna-XP-Custom/                              (copy of "Windows XP Luna",
+#                                                           plus the XP lock screen CSS)
 #
 # Nothing is activated unless --activate is given. Existing copies are backed
 # up first, and everything installed is recorded in
@@ -20,6 +21,7 @@ OWNER_MARKER=".luna-xp-custom-owned"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APPLET_SRC="$REPO_DIR/applets/$APPLET_UUID"
 THEME_SRC="$REPO_DIR/$THEME_SRC_NAME"
+LOCKSCREEN_CSS="$REPO_DIR/theme-overlay/gtk-3.0/luna-xp-lockscreen.css"
 
 APPLET_DEST="$HOME/.local/share/cinnamon/applets/$APPLET_UUID"
 THEME_DEST="$HOME/.themes/$THEME_NAME"
@@ -129,6 +131,20 @@ if [ "$INSTALL_THEME" -eq 1 ]; then
             "$THEME_DEST/index.theme"
     else
         say "[dry-run] rename theme in $THEME_DEST/index.theme to $THEME_NAME"
+    fi
+    # XP-style lock screen. cinnamon-screensaver (Cinnamon 6.6 and older) only
+    # uses theme rules when the theme's own stylesheet contains ".csstage",
+    # so the rules are appended to the copied gtk.css files (GTK 3.24 reads
+    # gtk-3.20/gtk.css; gtk-3.0/gtk.css is the fallback).
+    if [ -f "$LOCKSCREEN_CSS" ]; then
+        for css in "$THEME_DEST/gtk-3.20/gtk.css" "$THEME_DEST/gtk-3.0/gtk.css"; do
+            if [ "$DRY_RUN" -eq 1 ]; then
+                say "[dry-run] append lock screen styles to $css"
+            elif [ -f "$css" ]; then
+                printf '\n' >> "$css"
+                cat "$LOCKSCREEN_CSS" >> "$css"
+            fi
+        done
     fi
     run touch "$THEME_DEST/$OWNER_MARKER"
     record "$THEME_DEST"

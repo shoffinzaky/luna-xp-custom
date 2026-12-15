@@ -71,6 +71,17 @@ else
     printf 'skip  js syntax (node not installed)\n'
 fi
 
+# Lock screen stylesheet and login screen artwork.
+LOCK_CSS="theme-overlay/gtk-3.0/luna-xp-lockscreen.css"
+if [ -f "$LOCK_CSS" ] && grep -q '^\.csstage' "$LOCK_CSS"; then ok "$LOCK_CSS has .csstage"; else bad "$LOCK_CSS missing or has no .csstage rule"; fi
+if [ -f "$LOCK_CSS" ]; then
+    opens="$(tr -cd '{' < "$LOCK_CSS" | wc -c)"; closes="$(tr -cd '}' < "$LOCK_CSS" | wc -c)"
+    if [ "$opens" -eq "$closes" ]; then ok "$LOCK_CSS braces balanced"; else bad "$LOCK_CSS braces unbalanced ($opens/$closes)"; fi
+fi
+for f in login-screen/background.png login-screen/logo.png; do
+    if [ -f "$f" ] && [ "$(head -c 8 "$f" | od -An -tx1 | tr -d ' \n')" = "89504e470d0a1a0a" ]; then ok "$f is a PNG"; else bad "$f missing or not a PNG"; fi
+done
+
 # Shell scripts.
 for f in scripts/*.sh tests/*.sh; do
     if bash -n "$f"; then ok "bash -n $f"; else bad "bash -n $f"; fi

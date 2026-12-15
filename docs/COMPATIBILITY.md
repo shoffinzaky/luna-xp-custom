@@ -42,6 +42,18 @@ Diperiksa terhadap kode sumber tag **6.4.14**, **6.6.9** (Linux Mint 22.3) dan *
 | `org.cinnamon.SessionManager.EndSessionDialog.GetCapabilities` | 7 bool | 7 bool | 8 bool | keduanya ditangani |
 | `ModalDialog.ModalDialog({styleClass})`, `addButton`, `clearButtons`, `open`, `close` | ya | ya | ya | basis dialog XP (komposisi, bukan subclass) |
 
+## Layar kunci dan layar login
+
+| Komponen | Versi yang diperiksa | Temuan |
+|---|---|---|
+| `cinnamon-screensaver` (layar kunci Cinnamon ≤ 6.6) | tag `6.6.0` | Memakai aturan tema GTK hanya jika stylesheet tema berisi `.csstage`; jika tidak, memuat CSS cadangan sendiri. Kelas yang ditata: `unlockbox`, `framedimage`, `passwordentry`, `transparentbutton`, `auth-message`, `caps-message`, `clock`, `toppanel`, `infopanel`, `audiopanel`, `osk-button` |
+| Cinnamon 6.8 | `6.8.6` | Layar kunci pindah ke `js/ui/screensaver/` (St, bukan GTK); CSS di atas tidak berlaku |
+| `slick-greeter` (layar login Linux Mint) | tag `2.2.14` | Membaca `/etc/lightdm/slick-greeter.conf` grup `[Greeter]` lalu menimpa dconf; kunci yang tidak ada di-reset ke default. Kunci dipakai: `background`, `background-color`, `draw-user-backgrounds`, `draw-grid`, `logo`, `theme-name`, `content-align`. Tema harus ada di `/usr/share/themes` karena greeter berjalan sebagai user `lightdm` |
+
+GTK 3.24 membaca `gtk-3.20/gtk.css` dari tema ini, jadi gaya layar kunci
+ditambahkan ke `gtk-3.20/gtk.css` dan `gtk-3.0/gtk.css` pada salinan yang
+dipasang.
+
 `metadata.json` menyatakan `"cinnamon-version": ["6.0"]` (artinya 6.0 ke atas).
 Versi 6.0 dan 6.2 tidak diperiksa langsung; 5.x tidak didukung.
 
@@ -57,6 +69,9 @@ Versi 6.0 dan 6.2 tidak diperiksa langsung; 5.x tidak didukung.
 | `install.sh --dry-run`, install, install ulang, uninstall di home tiruan | lulus (tanpa gsettings) |
 | Logika `enabled-applets` (tambah/hapus) | lulus (unit test manual dengan Python) |
 | Logika override dialog sesi (pasang, tutup, fallback, lepas) dan parsing 7/8 kemampuan | lulus (uji tiruan di Node, bukan GJS) |
+| `install.sh` menambahkan gaya layar kunci ke salinan tema (folder upstream tetap bersih) | lulus (home tiruan) |
+| `login-screen.sh` install, install ulang, uninstall, kasus tanpa `slick-greeter.conf` | lulus (root tiruan; config asli dipulihkan identik) |
+| Tampilan layar kunci dan layar login | belum diuji (butuh Cinnamon/slick-greeter sungguhan) |
 
 Kumpulkan informasi mesin target dengan:
 
@@ -70,6 +85,13 @@ bash scripts/doctor.sh
   **seluruh** sesi selama applet ada di panel (termasuk dari tombol power).
   Bisa dimatikan di pengaturan *Behavior*. Jika dialog XP gagal dibuat, dialog
   bawaan dipakai.
+
+- Layar kunci XP hanya untuk `cinnamon-screensaver` (Cinnamon ≤ 6.6). Susunan
+  elemennya tetap milik Cinnamon; yang diubah warna, bingkai dan tombol.
+  Latar belakangnya tetap wallpaper desktop.
+- Layar login hanya untuk slick-greeter, dan tidak bisa meniru daftar pengguna
+  XP persis karena tata letak kotak login ditentukan slick-greeter. Aplikasi
+  *Login Window* bisa menimpa sebagian pengaturannya.
 
 - Flyout *All Programs* setinggi menu dan muncul di kanan menu; bila tombol start
   ada di tepi kanan layar, menu bergeser ke kiri saat flyout dibuka. Gunakan mode

@@ -1,0 +1,286 @@
+/* =====================================================================
+ * Luna XP Custom - lock screen (cinnamon-screensaver, Cinnamon <= 6.6)
+ *
+ * cinnamon-screensaver uses the GTK theme's rules when the theme contains
+ * the ".csstage" class; otherwise it loads its own fallback stylesheet.
+ * These rules are therefore a complete replacement for that fallback,
+ * restyled after the XP "Welcome" screen: a blue card with an orange top
+ * edge, a white-framed user picture, a white password box and a green
+ * "go" button. The desktop wallpaper stays visible behind the card on
+ * purpose (making it transparent could reveal the desktop).
+ *
+ * Class names checked against linuxmint/cinnamon-screensaver 6.6.0
+ * (src/cinnamon-screensaver.css, unlock.py, widgets/*.py).
+ * ===================================================================== */
+
+.csstage {
+}
+
+/* The unlock card */
+.csstage .unlockbox {
+    color: #ffffff;
+    font-family: Tahoma, "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 1px 1px alpha(black, 0.6);
+    padding: 26px 46px 20px 46px;
+    border-radius: 8px;
+    border-style: solid;
+    border-width: 4px 1px 1px 1px;
+    border-color: #f0a040 #0b3fa8 #0b3fa8 #0b3fa8;
+    background-color: #5a7edc;
+    background-image: linear-gradient(to bottom, #7697e8, #4e6fd4);
+    box-shadow: 0 6px 18px alpha(black, 0.55);
+}
+
+/* User picture: white rounded frame like an XP user tile */
+.csstage .framedimage {
+    border-radius: 6px;
+    border: 3px solid #ffffff;
+    background-color: #d5e6fa;
+    background-clip: border-box;
+    box-shadow: 1px 1px 4px alpha(black, 0.6);
+}
+
+/* Password box */
+.csstage .passwordentry {
+    font-family: Tahoma, "Liberation Sans", "DejaVu Sans", sans-serif;
+    font-size: 15px;
+    font-weight: normal;
+    min-width: 220px;
+    color: #000000;
+    caret-color: #000000;
+    text-shadow: none;
+    background-image: none;
+    background-color: #ffffff;
+    border-image: none;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #7f9db9;
+    border-radius: 3px;
+    box-shadow: inset 1px 1px 2px alpha(black, 0.2);
+}
+
+.csstage .passwordentry:hover {
+    border-color: #316ac5;
+    background-color: #ffffff;
+    box-shadow: inset 1px 1px 2px alpha(black, 0.2);
+}
+
+.csstage .passwordentry:focus,
+.csstage .passwordentry:hover:focus,
+.csstage .passwordentry:active,
+.csstage .passwordentry:active:focus {
+    border-color: #f0a040;
+    box-shadow: 0 0 0 1px #f0a040;
+}
+
+.csstage .passwordentry progress {
+    margin: 2px;
+    padding: 0;
+    border-radius: 0;
+    border-width: 0 0 2px;
+    border-style: solid;
+    border-color: #316ac5;
+}
+
+.csstage .passwordentry progress:focus {
+    background-color: transparent;
+}
+
+.csstage .passwordentry image.left {
+    padding-right: 14px;
+    color: #316ac5;
+}
+
+.csstage .passwordentry selection {
+    background-color: #316ac5;
+    color: #ffffff;
+}
+
+/* :backdrop is used for the keyboard layout hint text */
+.csstage .passwordentry:backdrop {
+    font-family: monospace;
+    font-size: 14px;
+    color: #316ac5;
+}
+
+/* Round buttons next to the password box.
+ * The first one is Unlock (green XP "go" arrow), the second Switch User. */
+.csstage .transparentbutton {
+    -gtk-icon-style: requested;
+    border-style: solid;
+    border-width: 1px;
+    border-color: #ffffff;
+    border-image: none;
+    border-radius: 5px;
+    -gtk-outline-radius: 5px;
+    outline-color: transparent;
+    box-shadow: 1px 1px 3px alpha(black, 0.45);
+    background-color: #3c8dde;
+    background-image: linear-gradient(to bottom, #6fb2f4, #2367c9);
+    color: #ffffff;
+    padding: 4px;
+}
+
+.csstage .transparentbutton:first-child {
+    background-color: #3e992c;
+    background-image: linear-gradient(to bottom, #5cc64a, #2f8424);
+}
+
+.csstage .transparentbutton image {
+    color: #ffffff;
+}
+
+.csstage .transparentbutton:hover,
+.csstage .transparentbutton:focus,
+.csstage .transparentbutton:hover:focus {
+    border-color: #f0a040;
+    box-shadow: 0 0 6px alpha(white, 0.8);
+}
+
+.csstage .transparentbutton:active,
+.csstage .transparentbutton:active:focus {
+    border-color: #f0a040;
+    box-shadow: inset 1px 1px 3px alpha(black, 0.5);
+}
+
+.csstage .transparentbutton:disabled {
+    background-image: none;
+    background-color: alpha(white, 0.25);
+}
+
+.csstage .transparentbutton:disabled image {
+    color: #c8d4f0;
+}
+
+/* Messages */
+.csstage .auth-message {
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffe36b;
+}
+
+.csstage .caps-message {
+    font-size: 15px;
+    font-weight: bold;
+    color: #ffffff;
+}
+
+/* Clock and the status bands at the top */
+.csstage .clock {
+    color: #ffffff;
+    font-family: Tahoma, "Liberation Sans", "DejaVu Sans", sans-serif;
+    text-shadow: 1px 1px alpha(black, 0.7);
+}
+
+.csstage .toppanel {
+    border-style: solid;
+    border-color: #f0a040;
+    color: #ffffff;
+    background-color: alpha(#00309c, 0.85);
+    background-image: none;
+}
+
+.csstage .audiopanel {
+    border-width: 0 1px 2px 0;
+    border-radius: 0 0 4px 0;
+}
+
+.csstage .infopanel {
+    border-width: 0 0 2px 1px;
+    border-radius: 0 0 0 4px;
+}
+
+.csstage .notificationwidget,
+.csstage .powerwidget {
+    font-size: 12px;
+    font-weight: bold;
+    color: #ffffff;
+    background-color: transparent;
+    background-image: none;
+    text-shadow: 1px 1px alpha(black, 0.8);
+    padding: 6px;
+}
+
+/* Media player controls */
+.csstage .volumeslider {
+    min-height: 24px;
+    min-width: 100px;
+    background-color: alpha(white, 0.15);
+    color: #5cc64a;
+    padding: 3px 0px 3px 0px;
+}
+
+.csstage scale.volumeslider slider {
+    min-height: 24px;
+    min-width: 4px;
+    margin: -9px;
+}
+
+.csstage .volumeslider:disabled {
+    background-color: alpha(white, 0.5);
+}
+
+.csstage .trackname {
+    font-size: 14px;
+    color: #ffffff;
+    text-shadow: 1px 1px alpha(black, 0.8);
+    background-image: none;
+    background-color: transparent;
+}
+
+.csstage .albumartist {
+    font-size: 10px;
+    color: #ffffff;
+    text-shadow: 1px 1px alpha(black, 0.8);
+    background-image: none;
+    background-color: transparent;
+}
+
+.csstage viewport {
+    background-color: transparent;
+    background-image: none;
+}
+
+/* On-screen keyboard button */
+.csstage .osk-button {
+    -gtk-icon-style: requested;
+    border-style: solid;
+    border-width: 1px;
+    border-color: alpha(white, 0.6);
+    border-image: none;
+    box-shadow: none;
+    background-image: none;
+    background-color: alpha(#00309c, 0.6);
+    border-radius: 4px;
+    -gtk-outline-radius: 4px;
+    outline-color: transparent;
+    color: #ffffff;
+    padding: 4px;
+}
+
+.csstage .osk-button image {
+    color: #ffffff;
+}
+
+.csstage .osk-button:disabled image {
+    color: #8899cc;
+}
+
+.csstage .osk-button:hover,
+.csstage .osk-button:focus,
+.csstage .osk-button:hover:focus {
+    border-color: #f0a040;
+    background-color: alpha(#316ac5, 0.8);
+}
+
+.csstage .osk-button:active,
+.csstage .osk-button:active:focus {
+    border-color: #f0a040;
+    background-color: alpha(#00309c, 0.9);
+}
+
+.csstage .osk-popover {
+    background-color: #00309c;
+}

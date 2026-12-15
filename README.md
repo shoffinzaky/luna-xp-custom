@@ -32,7 +32,16 @@ ulang menu seperti XP:
 
 Diagram di atas adalah sketsa tata letak, bukan tangkapan layar.
 
-Tema GTK/Cinnamon/jendela tetap dari upstream, tidak diubah.
+Tambahan lain:
+
+- **Dialog Turn Off / Log Off** bergaya XP.
+- **Layar kunci** bergaya XP (ikut tema `Luna-XP-Custom`, tanpa `sudo`).
+- **Layar login** bergaya XP untuk slick-greeter Linux Mint: langkah terpisah
+  dan opsional dengan `sudo bash scripts/login-screen.sh install`, bisa
+  dikembalikan dengan `uninstall`.
+
+Folder tema upstream tidak diubah. Salinan `Luna-XP-Custom` yang dipasang
+installer mendapat tambahan gaya layar kunci.
 
 ## Isi repositori
 
@@ -43,6 +52,10 @@ Tema GTK/Cinnamon/jendela tetap dari upstream, tidak diubah.
 | `scripts/install.sh` | Installer tingkat pengguna, `--dry-run`, `--activate` |
 | `scripts/uninstall.sh` | Hanya menghapus file milik proyek ini, bisa memulihkan pengaturan |
 | `scripts/doctor.sh` | Diagnostik (hanya membaca) |
+| `scripts/login-screen.sh` | Layar login XP untuk slick-greeter (opsional, perlu `sudo`, ada backup) |
+| `theme-overlay/gtk-3.0/luna-xp-lockscreen.css` | Gaya layar kunci, ditambahkan ke salinan tema saat install |
+| `login-screen/` | Latar dan logo layar login (karya asli, CC0) |
+| `tools/make-login-art.py` | Pembuat gambar `login-screen/` (Python murni) |
 | `tests/static-check.sh` | Pemeriksaan statis (JSON, skema, CSS, sintaks) |
 | `docs/` | Tutorial pemakaian, kompatibilitas, pengujian |
 
@@ -53,7 +66,8 @@ Tema GTK/Cinnamon/jendela tetap dari upstream, tidak diubah.
 > uninstall dan pemecahan masalah.
 
 Butuh: Cinnamon 6.x, `bash`, `gsettings`, `python3` (hanya untuk `--activate`).
-Tidak perlu `sudo` dan tidak mengunduh apa pun.
+Tidak perlu `sudo` dan tidak mengunduh apa pun (kecuali layar login yang
+opsional, lihat [tutorial bagian 8](docs/TUTORIAL.md#8-layar-kunci-dan-layar-login)).
 
 ```bash
 git clone https://github.com/shoffinzaky/luna-xp-custom.git

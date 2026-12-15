@@ -2,7 +2,8 @@
 
 Panduan langkah demi langkah dari nol sampai Start Menu gaya Windows XP tampil
 di panel. Semua perintah dijalankan di **Terminal** Linux sebagai pengguna biasa
-(tanpa `sudo`).
+(tanpa `sudo`). Satu-satunya pengecualian adalah layar login (bagian 8), yang
+opsional.
 
 Yang dibutuhkan:
 
@@ -182,7 +183,90 @@ Klik kanan tombol **start** → **Configure…**
 
 Perubahan langsung berlaku; tidak perlu logout.
 
-## 8. Memperbarui
+## 8. Layar kunci dan layar login
+
+Ada dua layar tempat Anda mengetik password, dan keduanya dibuat oleh program
+yang berbeda:
+
+| Layar | Kapan muncul | Cara memasang |
+|---|---|---|
+| **Layar kunci** | Setelah `Super+L` / *Lock Screen*, bangun dari sleep, atau lama tidak dipakai | Otomatis ikut tema `Luna-XP-Custom`, tanpa `sudo` |
+| **Layar login** | Saat komputer baru menyala atau setelah Log Off | Langkah terpisah dengan `sudo` (di bawah) |
+
+### Layar kunci
+
+Sudah terpasang oleh `scripts/install.sh`, asalkan tema **Applications**
+(System Settings → Themes) adalah `Luna-XP-Custom`. Tampilannya: kartu biru
+dengan garis oranye di atas, foto pengguna berbingkai putih, kotak password
+putih dan tombol panah hijau. Wallpaper desktop tetap terlihat di belakangnya.
+
+Coba dengan `Super+L` (atau Menu → *Lock Screen*), lalu ketik password Anda
+untuk membuka kembali.
+
+Kalau Anda memasang tema sebelum fitur ini ada, jalankan ulang:
+
+```bash
+cd ~/luna-xp-custom
+git pull
+bash scripts/install.sh --reload
+```
+
+Lalu kunci layar sekali untuk melihat hasilnya.
+
+> Ini untuk Cinnamon 6.6 ke bawah (Linux Mint 22.3 ke bawah), yang memakai
+> program `cinnamon-screensaver`. Di Cinnamon 6.8 layar kunci dibuat oleh
+> Cinnamon sendiri dan belum ikut bergaya XP.
+
+### Layar login (perlu `sudo`)
+
+Linux Mint memakai **slick-greeter** untuk layar login. Skrip ini memberi
+latar biru bergaya layar *Welcome* XP (pita biru tua di atas dan bawah, garis
+oranye), logo bulan sabit di kiri bawah, kotak login di sisi kanan, dan tema
+jendela XP untuk kotak-kotaknya.
+
+Lihat dulu apa yang akan dilakukan (tidak mengubah apa pun):
+
+```bash
+cd ~/luna-xp-custom
+bash scripts/login-screen.sh install --dry-run
+```
+
+Pasang (akan diminta password Anda):
+
+```bash
+sudo bash scripts/login-screen.sh install
+```
+
+Hasilnya terlihat setelah **Log Off** atau restart. Sesi yang sedang terbuka
+tidak terganggu.
+
+Yang diubah:
+
+- `/usr/share/luna-xp-custom/`: gambar latar dan logo (karya asli, CC0).
+- `/usr/share/themes/Luna-XP-Custom-Login/`: salinan tema untuk layar login.
+  Tema ini juga akan muncul di daftar Themes; abaikan saja.
+- `/etc/lightdm/slick-greeter.conf`: hanya baris `background`,
+  `background-color`, `draw-user-backgrounds`, `draw-grid`, `logo`,
+  `theme-name` dan `content-align`. File aslinya disimpan dulu ke
+  `slick-greeter.conf.luna-xp-backup`.
+
+Skrip ini tidak mengubah LightDM, PAM atau paket apa pun. Kalau ada nilai yang
+tidak bisa dipakai, slick-greeter memakai pengaturan bawaannya, jadi Anda tetap
+bisa login.
+
+Mengembalikan layar login semula:
+
+```bash
+sudo bash scripts/login-screen.sh uninstall
+```
+
+Melihat kondisi sekarang: `bash scripts/login-screen.sh status`.
+
+> Aplikasi **Login Window** (Menu → Administration) menulis file yang sama.
+> Kalau Anda mengubah sesuatu di sana setelah memasang, sebagian pengaturan XP
+> bisa tertimpa. Jalankan `install` lagi untuk menerapkannya kembali.
+
+## 9. Memperbarui
 
 ```bash
 cd ~/luna-xp-custom
@@ -193,7 +277,7 @@ bash scripts/install.sh --reload
 `--reload` memuat ulang applet tanpa logout. Versi lama otomatis dicadangkan di
 `~/.local/state/luna-xp-custom/backups/`.
 
-## 9. Menghapus
+## 10. Menghapus
 
 ```bash
 cd ~/luna-xp-custom
@@ -204,7 +288,10 @@ Ini menghapus applet dan tema `Luna-XP-Custom` (hanya file milik proyek ini),
 mencabut tombol start dari panel, lalu mengembalikan tema lama Anda. Tanpa
 `--restore-settings`, tema yang sedang dipakai dibiarkan.
 
-## 10. Jika ada masalah
+Layar login dipasang terpisah, jadi dihapus terpisah juga:
+`sudo bash scripts/login-screen.sh uninstall`.
+
+## 11. Jika ada masalah
 
 **Panel tidak punya menu sama sekali**
 Klik kanan panel → **Applets** → pilih **Menu** (bawaan) → **+**.
@@ -230,6 +317,20 @@ Klik kanan tombol start → **Configure…** → **Appearance** → nyalakan
 Pastikan *Use XP-style Log Off and Turn Off dialogs* menyala (langkah 7). Jika
 tetap bawaan, dialog XP gagal dibuat dan applet otomatis memakai dialog bawaan;
 penyebabnya tercatat di Looking Glass (cari `luna-xp-menu@custom`).
+
+**Layar kunci masih tampilan biasa (bukan kartu biru)**
+Pastikan tema *Applications* adalah `Luna-XP-Custom`, lalu jalankan
+`bash scripts/install.sh --reload` dan kunci layar lagi. `bash scripts/doctor.sh`
+menampilkan baris *XP lock screen styles*.
+
+**Layar login tidak berubah**
+Pastikan Anda sudah Log Off atau restart setelah `install`. Cek dengan
+`bash scripts/login-screen.sh status`. Jika skrip menulis *slick-greeter was not
+found*, layar login Anda bukan slick-greeter dan skrip ini tidak berlaku.
+
+**Layar login aneh atau tidak suka hasilnya**
+Jalankan `sudo bash scripts/login-screen.sh uninstall`, lalu Log Off. Layar
+login lama kembali.
 
 **Menu terpotong di layar kecil**
 Kecilkan *Menu body height* di **Appearance**, atau ubah *All Programs opens*
